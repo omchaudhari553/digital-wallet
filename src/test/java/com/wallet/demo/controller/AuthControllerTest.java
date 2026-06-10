@@ -3,6 +3,7 @@ package com.wallet.demo.controller;
 import com.wallet.demo.dto.AuthResponse;
 import com.wallet.demo.dto.LoginRequest;
 import com.wallet.demo.dto.RegisterRequest;
+import com.wallet.demo.entity.User;
 import com.wallet.demo.service.AuthService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -36,7 +37,7 @@ class AuthControllerTest {
     
     @BeforeEach
     void setUp() {
-        registerRequest = new RegisterRequest("test@example.com", "password123");
+        registerRequest = new RegisterRequest("test@example.com", "password123", User.Role.USER);
         loginRequest = new LoginRequest("test@example.com", "password123");
         authResponse = new AuthResponse("jwtToken", "test@example.com", "USER");
     }
@@ -56,7 +57,7 @@ class AuthControllerTest {
     
     @Test
     void register_InvalidEmail() throws Exception {
-        RegisterRequest invalidRequest = new RegisterRequest("invalid-email", "password123");
+        RegisterRequest invalidRequest = new RegisterRequest("invalid-email", "password123", User.Role.USER);
         
         mockMvc.perform(post("/auth/register")
                 .contentType(MediaType.APPLICATION_JSON)

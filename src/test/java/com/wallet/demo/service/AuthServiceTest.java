@@ -55,7 +55,7 @@ class AuthServiceTest {
     
     @BeforeEach
     void setUp() {
-        registerRequest = new RegisterRequest("test@example.com", "password123");
+        registerRequest = new RegisterRequest("test@example.com", "password123", User.Role.USER);
         loginRequest = new LoginRequest("test@example.com", "password123");
         
         user = new User();

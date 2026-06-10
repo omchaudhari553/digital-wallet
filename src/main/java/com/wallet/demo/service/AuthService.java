@@ -44,7 +44,7 @@ public class AuthService {
         User user = new User();
         user.setEmail(request.getEmail());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
-        user.setRole(User.Role.USER);
+        user.setRole(request.getRole() != null ? request.getRole() : User.Role.USER);
         user = userRepository.save(user);
         
         Wallet wallet = new Wallet();
